@@ -1,0 +1,131 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم منصة البث المباشر | Live Stream Admin Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 10 Google Fonts Supporting Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Rubik:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .touch-scroll {
+            -webkit-overflow-scrolling: touch;
+        }
+        @media (max-width: 640px) {
+            input[type="text"],
+            input[type="number"],
+            input[type="color"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .tab-btn.active {
+            background-color: #eef2ff;
+            color: #4f46e5;
+            border-inline-start: 4px solid #4f46e5;
+            font-weight: 700;
+        }
+        html[dir="rtl"] aside#sidebar {
+            right: 0;
+            left: auto;
+            border-left: 1px solid #e2e8f0;
+            border-right: none;
+        }
+        html[dir="rtl"] aside#sidebar.sidebar-closed {
+            transform: translateX(100%);
+        }
+        html[dir="ltr"] aside#sidebar {
+            left: 0;
+            right: auto;
+            border-right: 1px solid #e2e8f0;
+            border-left: none;
+        }
+        html[dir="ltr"] aside#sidebar.sidebar-closed {
+            transform: translateX(-100%);
+        }
+        @media (min-width: 1024px) {
+            aside#sidebar.sidebar-closed {
+                transform: translateX(0) !important;
+            }
+        }
+
+        body.dark-mode {
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        body.dark-mode header,
+        body.dark-mode aside#sidebar,
+        body.dark-mode #mobileSwitcherBar,
+        body.dark-mode #editorPanel .card-box,
+        body.dark-mode #previewPanelHeader,
+        body.dark-mode #welcomeModal > div {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode #editorPanel {
+            background-color: #0b1120 !important;
+        }
+        body.dark-mode #previewPanel {
+            background-color: #111827 !important;
+        }
+        body.dark-mode #editorPanel .sub-box,
+        body.dark-mode #mobileSwitcherInner,
+        body.dark-mode aside#sidebar .sidebar-footer {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode input[type="text"],
+        body.dark-mode input[type="number"],
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+        }
+        body.dark-mode .text-slate-900,
+        body.dark-mode .text-slate-800 {
+            color: #f8fafc !important;
+        }
+        body.dark-mode .text-slate-700,
+        body.dark-mode .text-slate-600 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-slate-500,
+        body.dark-mode .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .border-slate-200,
+        body.dark-mode .border-slate-100,
+        body.dark-mode .border-slate-300 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .tab-btn:hover {
+            background-color: #1e293b !important;
+        }
+        body.dark-mode .tab-btn.active {
+            background-color: rgba(79, 70, 229, 0.22)
